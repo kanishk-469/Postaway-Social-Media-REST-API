@@ -123,7 +123,7 @@ _For full documentation, visit:_
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/postaway-social-api.git
+git clone https://github.com/kanishk-469/postaway-social-api.git
 
 # Move into the project directory
 cd postaway-social-api
