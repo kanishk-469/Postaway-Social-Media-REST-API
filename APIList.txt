@@ -1,0 +1,56 @@
+For API Documentation I have used swagger UI/
+API Documentation -- OpenAPI Standard (Help our Client/consumer, How to use API?)
+swagger UI -- npm i swagger-ui-express 
+File used - older version (swagger.json 2.0) & newer version (swaggerV3.json 3.0)
+
+
+
+
+
+
+A short API Documentation:-
+/// Welcome message routes
+GET: http://localhost:6969
+
+
+
+///Routes/API related to posts 
+End point :- http://localhost:6969/api/posts
+
+1. To get all posts GET: - http://localhost:6969/api/posts 
+2. To get single post by postId GET:- End point/post/:postId  
+3. To create/post new post POST:- http://localhost:6969/api/posts  
+
+if you are using postman 
+go to Body tab then form-data and attach {
+    caption: "Let me know if you want a working example ",
+    imageUrl : attach image 
+}
+
+then go to Headers tab and add Authentication : JWT Token
+4. Get a single post by it's postId GET:- http://localhost:6969/api/posts/post/4
+5. Get post by userId GET:- http://localhost:6969/api/posts/user/4
+6. Delete post by it's postId DELETE:- http://localhost:6969/api/posts/2
+
+
+
+
+///Routes/API related to users
+1. To get all users GET: -http://localhost:6969/api/users 
+2. Register new User POST:- http://localhost:6969/api/users/register  
+
+send raw json ex:- 
+ {
+    "name":"Rocky",
+    "email":"rocky@gmail.com",
+    "password":"sec1234"
+}
+
+3. Login User POST:-http://localhost:6969/api/users/login send raw json ex:- 
+ {
+    "email":"rocky@gmail.com",
+    "password":"sec1234"
+}
+
+In return you will get token with message and user details 
+

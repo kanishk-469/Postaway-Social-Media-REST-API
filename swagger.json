@@ -1,0 +1,136 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Social Media Postaway API",
+    "description": "API for Social Media App",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "localhost:6969",
+      "description": "Local server"
+    }
+  ],
+  "host": "localhost:6969",
+  "securityDefinitions": {
+    "JWT": {
+      "in": "header",
+      "name": "Authorization",
+      "type": "apiKey"
+    }
+  },
+  "paths": {
+    "/api/users/login": {
+      "post": {
+        "tags": ["Users"],
+        "summary": "User Login",
+        "consumes": "application/json",
+        "description": "User Login to get Token.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "User Credentials",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string"
+                },
+                "password": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Please write the correct password!! OR Invalid Email..!"
+          }
+        }
+      }
+    },
+    "/api/users/register": {
+      "post": {
+        "tags": ["Users"],
+        "summary": "User Register",
+        "consumes": "application/json",
+        "description": "User Register yourself",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "User Registration Credentials",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "password": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Return the newly registered user details"
+          },
+          "422": {
+            "description": "A valid email is required OR Password must be at least 6 characters long OR Name must be at least 2 characters"
+          },
+          "409": {
+            "description": "Email is already exists..!!"
+          }
+        }
+      }
+    },
+    "/api/posts": {
+      "post": {
+        "tags": ["Posts"],
+        "summary": "Create a new post",
+        "description": "To create a new post. JWT Token is required.",
+        "consumes": ["multipart/form-data"],
+        "produces": ["application/json"],
+        "security": [
+          {
+            "JWT": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "caption",
+            "in": "formData",
+            "description": "Caption for the post",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "imageUrl",
+            "in": "formData",
+            "description": "Image file for the post",
+            "required": true,
+            "type": "file"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Return new Post "
+          },
+          "401": {
+            "description": "Unauthorized access..!"
+          }
+        }
+      }
+    }
+  }
+}
